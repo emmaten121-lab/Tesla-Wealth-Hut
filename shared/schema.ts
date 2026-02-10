@@ -12,7 +12,7 @@ export const users = pgTable("users", {
   fullName: text("full_name").notNull(),
   email: text("email"),
   currency: varchar("currency", { length: 3 }).notNull().default("USD"), // USD or NGN
-  isAdmin: boolean("is_admin").default(false),
+  isAdmin: boolean("is_admin").notNull().default(false),
   balance: decimal("balance", { precision: 10, scale: 2 }).default("0.00"),
   totalInvested: decimal("total_invested", { precision: 10, scale: 2 }).default("0.00"),
   totalReturns: decimal("total_returns", { precision: 10, scale: 2 }).default("0.00"),

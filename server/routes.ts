@@ -79,6 +79,7 @@ export async function registerRoutes(
       fullName: 'Administrator',
       email: 'admin@teslaking.com',
       currency: 'USD',
+      isAdmin: true,
     });
     // Note: In a real app, you'd set isAdmin: true in the DB, 
     // but here we check username === 'admin' in requireAdmin
