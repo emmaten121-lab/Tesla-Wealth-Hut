@@ -68,6 +68,21 @@ export async function registerRoutes(
 
   // Seed Data
   await storage.seedPlans();
+  
+  // Create admin user if it doesn't exist
+  const adminUser = await storage.getUserByUsername('admin');
+  if (!adminUser) {
+    const hashedAdminPassword = await hashPassword('admin123'); // Default password
+    await storage.createUser({
+      username: 'admin',
+      password: hashedAdminPassword,
+      fullName: 'Administrator',
+      email: 'admin@teslaking.com',
+      currency: 'USD',
+    });
+    // Note: In a real app, you'd set isAdmin: true in the DB, 
+    // but here we check username === 'admin' in requireAdmin
+  }
 
   // AUTH ROUTES
   app.post(api.auth.login.path, passport.authenticate("local"), (req, res) => {
